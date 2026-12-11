@@ -734,12 +734,12 @@ class Alg_WC_Product_Open_Pricing_Core {
 			$max_template = '<span class="popfwc-max">' . $max . '</span>';
 
 			// Template
-			$template_single = wp_kses_post( get_option( 'alg_wc_product_open_pricing_frontend_template', '<label for="%input_id%">' .
-				__( 'Name Your Price', 'product-open-pricing-for-woocommerce' ) . '</label> %open_price_input% %currency_symbol%' ) );
+			$template_single = get_option( 'alg_wc_product_open_pricing_frontend_template', '<label for="%input_id%">' .
+				__( 'Name Your Price', 'product-open-pricing-for-woocommerce' ) . '</label> %open_price_input% %currency_symbol%' );
 			$template        = $template_single;
 			if ( $is_loop ) {
-				$template_loop = wp_kses_post( get_option( 'alg_wc_product_open_pricing_frontend_loop_template', '<label for="%input_id%">' .
-					__( 'Name Your Price', 'product-open-pricing-for-woocommerce' ) . '</label> %open_price_input% %currency_symbol%' ) );
+				$template_loop = get_option( 'alg_wc_product_open_pricing_frontend_loop_template', '<label for="%input_id%">' .
+					__( 'Name Your Price', 'product-open-pricing-for-woocommerce' ) . '</label> %open_price_input% %currency_symbol%' );
 				$template      = empty( $template_loop ) ? $template_single : $template_loop;
 			}
 
