@@ -33,6 +33,17 @@ class Alg_WC_Settings_Product_Open_Pricing extends WC_Settings_Page {
 	 * @since   1.2.5
 	 */
 	function maybe_unsanitize_option( $value, $option, $raw_value ) {
+		if ( isset( $option['id'] ) && in_array( $option['id'], array(
+			'alg_wc_product_open_pricing_frontend_template',
+			'alg_wc_product_open_pricing_frontend_loop_template',
+		) ) ) {
+			if ( current_user_can( 'unfiltered_html' ) ) {
+				// Trusted capability: preserve full HTML markup.
+			} else {
+				// Fallback for lower-privilege users: strip unsafe markup.
+				$raw_value = wp_kses_post( $raw_value );
+			}
+		}
 		return ( ! empty( $option['alg_wc_pop_raw'] ) ? $raw_value : $value );
 	}
 

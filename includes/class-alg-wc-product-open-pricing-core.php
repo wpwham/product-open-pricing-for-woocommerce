@@ -721,11 +721,11 @@ class Alg_WC_Product_Open_Pricing_Core {
 				. 'type="number" '
 				. 'data-product_id="'.$product_id.'" '
 				. 'class="alg_open_price text" '
-				. 'style="' . get_option( 'alg_wc_product_open_pricing_input_style', 'width:75px;text-align:center;' ) . '" '
+				. 'style="' . esc_attr( get_option( 'alg_wc_product_open_pricing_input_style', 'width:75px;text-align:center;' ) ) . '" '
 				. 'name="alg_open_price" '
 				. 'id="'.$input_id.'" '
 				. 'value="' . $value . '" '
-				. 'pattern="' . str_replace( '%backslash%', '\\', get_option( 'alg_wc_product_open_pricing_input_pattern', '' ) ) . '" '
+				. 'pattern="' . esc_attr( str_replace( '%backslash%', '\\', get_option( 'alg_wc_product_open_pricing_input_pattern', '' ) ) ) . '" '
 				. $custom_attributes . '>';
 
 			// Currency symbol
