@@ -590,20 +590,22 @@ class Alg_WC_Product_Open_Pricing_Core {
 			$min_price = apply_filters( 'aopwc_value', $min_price, 'min' );
 			$max_price = apply_filters( 'aopwc_value', $max_price, 'max' );
 
+			$open_price_request = ( isset( $_REQUEST['addon-wpw_pop_open_price'] ) ? 'addon-wpw_pop_open_price' : 'alg_open_price' );
+
 			if ( $min_price >= 0 ) {
-				if ( ! isset( $_REQUEST['alg_open_price'] ) || '' === $_REQUEST['alg_open_price'] ) {
+				if ( ! isset( $_REQUEST[ $open_price_request ] ) || '' === $_REQUEST[ $open_price_request ] ) {
 					wc_add_notice( get_option( 'alg_wc_product_open_pricing_messages_required',
 						__( 'Price is required!', 'product-open-pricing-for-woocommerce' ) ), 'error' );
 					return false;
 				}
-				if ( $_REQUEST['alg_open_price'] < $min_price ) {
+				if ( floatval( $this->sanitize_open_price( $_REQUEST[ $open_price_request ] ) ) < $min_price ) {
 					wc_add_notice( get_option( 'alg_wc_product_open_pricing_messages_too_small',
 						__( 'Price is too low!', 'product-open-pricing-for-woocommerce' ) ), 'error' );
 					return false;
 				}
 			}
 			if ( $max_price > 0 ) {
-				if ( isset( $_REQUEST['alg_open_price'] ) && $_REQUEST['alg_open_price'] > $max_price ) {
+				if ( isset( $_REQUEST[ $open_price_request ] ) && floatval( $this->sanitize_open_price( $_REQUEST[ $open_price_request ] ) ) > $max_price ) {
 					wc_add_notice( get_option( 'alg_wc_product_open_pricing_messages_too_big',
 						__( 'Price is too high!', 'product-open-pricing-for-woocommerce' ) ), 'error' );
 					return false;
