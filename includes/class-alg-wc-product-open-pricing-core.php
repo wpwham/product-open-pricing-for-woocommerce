@@ -598,14 +598,14 @@ class Alg_WC_Product_Open_Pricing_Core {
 						__( 'Price is required!', 'product-open-pricing-for-woocommerce' ) ), 'error' );
 					return false;
 				}
-				if ( $_REQUEST[ $open_price_request ] < $min_price ) {
+				if ( floatval( $this->sanitize_open_price( $_REQUEST[ $open_price_request ] ) ) < $min_price ) {
 					wc_add_notice( get_option( 'alg_wc_product_open_pricing_messages_too_small',
 						__( 'Price is too low!', 'product-open-pricing-for-woocommerce' ) ), 'error' );
 					return false;
 				}
 			}
 			if ( $max_price > 0 ) {
-				if ( isset( $_REQUEST[ $open_price_request ] ) && $_REQUEST[ $open_price_request ] > $max_price ) {
+				if ( isset( $_REQUEST[ $open_price_request ] ) && floatval( $this->sanitize_open_price( $_REQUEST[ $open_price_request ] ) ) > $max_price ) {
 					wc_add_notice( get_option( 'alg_wc_product_open_pricing_messages_too_big',
 						__( 'Price is too high!', 'product-open-pricing-for-woocommerce' ) ), 'error' );
 					return false;
